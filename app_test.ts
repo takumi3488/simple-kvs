@@ -1,7 +1,7 @@
-import { assertEquals } from "@std/assert";
+import { expect, test } from "bun:test";
 import { app } from "./app.ts";
 
-Deno.test("store text", async () => {
+test("store text", async () => {
   const { status } = await app.request("/testKey", {
     method: "PUT",
     headers: {
@@ -9,19 +9,19 @@ Deno.test("store text", async () => {
     },
     body: "stored text",
   });
-  assertEquals(status, 204);
+  expect(status).toBe(204);
   const value = await (await app.request("/testKey")).text();
-  assertEquals(value, "stored text");
-  const keys = await (await app.request("/")).json();
-  assertEquals(keys.includes("testKey"), true);
+  expect(value).toBe("stored text");
+  const keys = (await (await app.request("/")).json()) as string[];
+  expect(keys.includes("testKey")).toBe(true);
   await app.request("/testKey", { method: "DELETE" });
-  const keys2 = await (await app.request("/")).json();
-  assertEquals(keys2.includes("testKey"), false);
+  const keys2 = (await (await app.request("/")).json()) as string[];
+  expect(keys2.includes("testKey")).toBe(false);
   const { status: status2 } = await app.request("/testKey");
-  assertEquals(status2, 404);
+  expect(status2).toBe(404);
 });
 
-Deno.test("store json", async () => {
+test("store json", async () => {
   const { status } = await app.request("/testKey", {
     method: "PUT",
     headers: {
@@ -29,12 +29,12 @@ Deno.test("store json", async () => {
     },
     body: JSON.stringify({ a: 1 }),
   });
-  assertEquals(status, 204);
-  const value = await (await app.request("/testKey")).json();
-  assertEquals(value["a"], 1);
+  expect(status).toBe(204);
+  const value = (await (await app.request("/testKey")).json()) as { a: number };
+  expect(value["a"]).toBe(1);
 });
 
-Deno.test("store invalid json", async () => {
+test("store invalid json", async () => {
   const { status } = await app.request("/testKey", {
     method: "PUT",
     headers: {
@@ -42,10 +42,10 @@ Deno.test("store invalid json", async () => {
     },
     body: "invalid json",
   });
-  assertEquals(status, 400);
+  expect(status).toBe(400);
 });
 
-Deno.test("store invalid content type", async () => {
+test("store invalid content type", async () => {
   const { status } = await app.request("/testKey", {
     method: "PUT",
     headers: {
@@ -53,5 +53,5 @@ Deno.test("store invalid content type", async () => {
     },
     body: "stored text",
   });
-  assertEquals(status, 400);
+  expect(status).toBe(400);
 });

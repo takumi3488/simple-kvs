@@ -1,0 +1,39 @@
+{
+  "lockfileVersion": 2,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "simple-kvs",
+      "dependencies": {
+        "@deno/kv": "0.14.2",
+        "hono": "^4.13.23",
+      },
+      "devDependencies": {
+        "@types/bun": "1.5.0",
+      },
+    },
+  },
+  "packages": {
+    "@deno/kv": ["@deno/kv@0.14.2", "", { "optionalDependencies": { "@deno/kv-darwin-arm64": "0.14.2", "@deno/kv-darwin-x64": "0.14.2", "@deno/kv-linux-arm64-gnu": "0.14.2", "@deno/kv-linux-x64-gnu": "0.14.2", "@deno/kv-win32-x64-msvc": "0.14.2" } }, "sha512-yEb3bVCx5/qoj58tcWrRhX3uJgT66XliUbJflCPMD8IaUUEm39GV0LZHV5+BVoRCw0tcdyW43D9V1nxCekRRwQ=="],
+
+    "@deno/kv-darwin-arm64": ["@deno/kv-darwin-arm64@0.14.2", "", { "os": "darwin", "cpu": "arm64" }, "sha512-C6bRpvNaDXpXxYBokg1+Q0/2hAX5AcGLv9Q6dRNKmUMzuVuDb4Oucd0Gtai78cZRVbc2r91s6iTar+XL75jK7A=="],
+
+    "@deno/kv-darwin-x64": ["@deno/kv-darwin-x64@0.14.2", "", { "os": "darwin", "cpu": "x64" }, "sha512-rxJXEpO8qy6pqfymroyfYjH8inY5Wc5UuvgVmqXTx2hm+FAC9sM2Q9QFx5H4749FUQtVFwYCw51SYYABANhK6Q=="],
+
+    "@deno/kv-linux-arm64-gnu": ["@deno/kv-linux-arm64-gnu@0.14.2", "", { "os": "linux", "cpu": "arm64", "libc": "glibc" }, "sha512-C/fj/b3vXJv7ukf8eLT+8dWeMEDHm56/YXIcKlwef+m8j1t7lhwiS7G13goyp1pzl18YsiJhNv0REWcsQcGjpg=="],
+
+    "@deno/kv-linux-x64-gnu": ["@deno/kv-linux-x64-gnu@0.14.2", "", { "os": "linux", "cpu": "x64", "libc": "glibc" }, "sha512-xUwx37RP0/3JJiKn09jNvuXwWNM2y1mhprSH1qrkfCvCH6KVHDfNMhOOJDi7n/zKv7GZtM+9sE3YhbafOLeuYA=="],
+
+    "@deno/kv-win32-x64-msvc": ["@deno/kv-win32-x64-msvc@0.14.2", "", { "os": "win32", "cpu": "x64" }, "sha512-q/UAYlrUKnm4sAK9RIQcuZGFzAY7K4/pCU2thLeBro4Oe6XX3S3G13/m19MmlxOYiC2KumZ3tGYStLMObM6/eQ=="],
+
+    "@types/bun": ["@types/bun@1.5.0", "", { "dependencies": { "bun-types": "1.5.0" } }, "sha512-0M9ZFP/obsQnRCvch2JAtu4i4NOCs3Joij6C/vIeAnAql2Af90NZbgrFIOY/5KCZPQ0ModYyEfF6iCD95zsawQ=="],
+
+    "@types/node": ["@types/node@26.6.12", "", { "dependencies": { "undici-types": "~8.9.0" } }, "sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg=="],
+
+    "bun-types": ["bun-types@1.5.0", "", { "dependencies": { "@types/node": "*", "undici-types": "*" } }, "sha512-HRxf3tNMrtEtkN0nxmBQYyMGxXufB67mFDxuDqxjvBsPsl7w1sdegPZbB7m8I57YhK+wMCNQt3yaKI4NFATr6w=="],
+
+    "hono": ["hono@4.13.23", "", {}, "sha512-OS90dj7dcsftEEWCOef8jRbnHE5lbrOq0hNRqjSyPsOnaGZvvfof1KS05hQNb4kUOCfDq1mG3PmHoX37DMnHQg=="],
+
+    "undici-types": ["undici-types@8.9.0", "", {}, "sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg=="],
+  }
+}
