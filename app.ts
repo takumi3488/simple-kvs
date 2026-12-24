@@ -1,14 +1,17 @@
-import { Context, Hono } from "hono";
-import { exists } from "@std/fs";
+import { openKv } from "@deno/kv";
+import { type Context, Hono } from "hono";
+import { decodeV8, encodeV8 } from "./v8.ts";
 
 // load env
-const kvsPathResponse = Deno.env.get("KVS_PATH");
-const kvsPath = kvsPathResponse && !kvsPathResponse.includes("/") &&
-    await exists("/.dockerenv")
-  ? `/data/${kvsPathResponse}`
-  : kvsPathResponse;
-const kv = await Deno.openKv(kvsPath);
-const enableKeyList = Deno.env.get("ENABLE_KEY_LIST") === "true";
+const kvsPathResponse = process.env.KVS_PATH;
+const kvsPath =
+  kvsPathResponse &&
+  !kvsPathResponse.includes("/") &&
+  (await Bun.file("/.dockerenv").exists())
+    ? `/data/${kvsPathResponse}`
+    : kvsPathResponse;
+const kv = await openKv(kvsPath, { encodeV8, decodeV8 });
+const enableKeyList = process.env.ENABLE_KEY_LIST === "true";
 
 // root app
 export const app = new Hono();
@@ -26,7 +29,7 @@ const keyRoute = new Hono();
 // middleware to validate key
 keyRoute.use(async (c, next) => {
   const key = c.req.param("key");
-  if (key && !/^[a-zA-Z0-9_\-\.]+$/.test(key)) {
+  if (key && !/^[a-zA-Z0-9_\-.]+$/.test(key)) {
     c.status(400);
     return c.body("Invalid key");
   }
@@ -98,7 +101,9 @@ keyRoute.delete("/:key", async (c) => {
 // mount keyRoute to root app
 app.route("/", keyRoute);
 
-const storeValue = async (c: Context): Promise<{
+const storeValue = async (
+  c: Context,
+): Promise<{
   status: 204 | 400 | 500;
   body?: string;
 }> => {
@@ -118,23 +123,23 @@ const storeValue = async (c: Context): Promise<{
           const response = await kv.set([""], value);
           return response.ok
             ? {
-              status: 204,
-            }
+                status: 204,
+              }
             : {
-              status: 500,
-              body: "Internal Server Error",
-            };
+                status: 500,
+                body: "Internal Server Error",
+              };
         }
         default: {
           const response = await kv.set([key], value);
           return response.ok
             ? {
-              status: 204,
-            }
+                status: 204,
+              }
             : {
-              status: 500,
-              body: "Internal Server Error",
-            };
+                status: 500,
+                body: "Internal Server Error",
+              };
         }
       }
     }
@@ -144,12 +149,12 @@ const storeValue = async (c: Context): Promise<{
         const response = await kv.set([key], json);
         return response.ok
           ? {
-            status: 204,
-          }
+              status: 204,
+            }
           : {
-            status: 500,
-            body: "Internal Server Error",
-          };
+              status: 500,
+              body: "Internal Server Error",
+            };
       } catch (_) {
         return {
           status: 400,

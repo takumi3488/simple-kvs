@@ -1,0 +1,20 @@
+{
+  "name": "simple-kvs",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.5.0",
+  "scripts": {
+    "start": "bun serve.ts",
+    "check": "bun check --no-script",
+    "fmt": "bun fmt --no-script",
+    "lint": "bun lint --no-script --max-warnings=0",
+    "test": "KVS_PATH=':memory:' ENABLE_KEY_LIST='true' bun test"
+  },
+  "dependencies": {
+    "@deno/kv": "0.14.2",
+    "hono": "^4.13.23"
+  },
+  "devDependencies": {
+    "@types/bun": "1.5.0"
+  }
+}

@@ -4,7 +4,8 @@ Provides a simple KVS using SQLite and its HTTP endpoint.
 
 ## Usage
 
-Start using deno cli or docker.
+Start with Bun (`bun install --frozen-lockfile && bun run start`) or Docker. The
+server listens on port 8000.
 
 ### `GET /{key}`
 
@@ -36,12 +37,25 @@ Delete key in kvs.
 
 `KVS_PATH`: Specifies the path to the SQLite file. If you specify a string that
 does not contain a slash and you run the server as a Docker container, KVS will
-be created in `/data/${KVS_PATH}`. If not specified, see
-[Deno KV Documentation](https://docs.deno.com/deploy/kv/manual/).
+be created in `/data/${KVS_PATH}`. If not specified, data is kept in memory only
+and lost on exit.
+
+The file has the format of [Deno KV](https://docs.deno.com/deploy/kv/manual/):
+files created by the earlier Deno-based versions work as they are.
 
 `ENABLE_KEY_LIST`: If “true”, provides an endpoint to retrieve a list of keys.
 Do not set this to “true” unless the number of keys is small, such as in the
 case of a master key.
+
+## Development
+
+```sh
+bun install --frozen-lockfile
+bun run fmt --check
+bun run lint
+bun run check
+bun run test
+```
 
 ## Support
 
