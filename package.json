@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@deno/kv": "0.14.2",
-    "hono": "^4.13.23"
+    "hono": "^5.0.0"
   },
   "devDependencies": {
     "@types/bun": "1.5.0"
